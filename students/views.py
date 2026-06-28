@@ -279,71 +279,62 @@ def student_list(request):
         }
     )
 
-
 #-----------------ADD STUDENT-----------------------------
+
+def is_staff_member(user):
+    return (
+        user.is_staff
+        or is_teacher(user)
+        or is_admin(user)
+    )
+
 
 @login_required
 @user_passes_test(is_staff_member)
 def add_student(request):
 
- if request.method == "POST":
+    if request.method == "POST":
 
-    form = StudentForm(
-        request.POST,
-        request.FILES
+        form = StudentForm(request.POST, request.FILES)
+
+        if form.is_valid():
+
+            student = form.save()
+
+            username = student.roll
+
+            if not User.objects.filter(
+                username=username
+            ).exists():
+
+                user = User.objects.create_user(
+                    username=username,
+                    password=username
+                )
+
+                student.user = user
+                student.save()
+
+                student_group, created = Group.objects.get_or_create(
+                    name="Student"
+                )
+
+                user.groups.add(student_group)
+
+            return redirect("student_list")
+
+    else:
+
+        form = StudentForm()
+
+    return render(
+        request,
+        "add_student.html",
+        {
+            "form": form
+        }
     )
 
-    if form.is_valid():
-
-        # Save Student
-        student = form.save()
-
-        # Create User Automatically
-        username = student.roll
-
-        if not User.objects.filter(
-            username=username
-        ).exists():
-
-            user = User.objects.create_user(
-                username=username,
-                password=username
-            )
-
-            # Link User To Student
-            student.user = user
-            student.save()
-
-            # Add To Student Group
-            student_group, created = Group.objects.get_or_create(
-                name="Student"
-            )
-
-            user.groups.add(
-                student_group
-            )
-
-        log_action(
-            request.user,
-            "Student added",
-            f"{student.name} ({student.roll})"
-        )
-
-        return redirect(
-            "student_list"
-        )
-
- else:
-
-    form = StudentForm()
-
- return render(
-    request,
-    "add_student.html",
-    {
-        "form": form
-    }
-)
 
 
 
