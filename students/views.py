@@ -3,7 +3,6 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
 from django.db.models import Count, Avg, Sum
 from django.utils import timezone
-from django.contrib.auth.models import User, Group
 from django.http import JsonResponse
 
 
@@ -299,27 +298,16 @@ def add_student(request):
 
         if form.is_valid():
 
+            # Student.save() now creates the linked login account and Student group membership.
             student = form.save()
 
-            username = student.roll
-
-            if not User.objects.filter(
-                username=username
-            ).exists():
-
-                user = User.objects.create_user(
-                    username=username,
-                    password=username
+            messages.success(
+                request,
+                (
+                    f"Student created. Login username and default password "
+                    f"are both {student.roll}."
                 )
-
-                student.user = user
-                student.save()
-
-                student_group, created = Group.objects.get_or_create(
-                    name="Student"
-                )
-
-                user.groups.add(student_group)
+            )
 
             return redirect("student_list")
 

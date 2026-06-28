@@ -1,7 +1,7 @@
-from django.db import models
+from django.db import models, transaction
 from django.core.exceptions import ValidationError
 from django.utils import timezone
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, User
 
 # Create your models here.
 
@@ -30,13 +30,12 @@ class Subject(models.Model):
     
 # ---------------- STUDENT MODEL ----------------
 class Student(models.Model):
+    STUDENT_GROUP_NAME = "Student"
 
     # Linked login account for student portal
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
-        null=True,
-        blank=True
     )
 
     # Roll Number
@@ -97,6 +96,104 @@ class Student(models.Model):
 
     def __str__(self):
         return self.name
+
+    def clean(self):
+        super().clean()
+
+        # Keep roll numbers tidy because the roll is also the login username.
+        if self.roll:
+            self.roll = self.roll.strip()
+
+        if not self.roll:
+            return
+
+        # A roll number cannot be used if that username already belongs to a different student.
+        users = User.objects.filter(username=self.roll)
+        if self.user_id:
+            users = users.exclude(pk=self.user_id)
+
+        linked_student = Student.objects.filter(user__username=self.roll)
+        if self.pk:
+            linked_student = linked_student.exclude(pk=self.pk)
+
+        if users.exists() and linked_student.exists():
+            raise ValidationError(
+                {
+                    "roll": (
+                        "A user account with this roll number is already linked "
+                        "to another student."
+                    )
+                }
+            )
+
+        if self.user_id and users.exists():
+            raise ValidationError(
+                {
+                    "roll": (
+                        "Another user account already uses this roll number as "
+                        "its username."
+                    )
+                }
+            )
+
+        if self.user_id:
+            other_student = Student.objects.filter(user_id=self.user_id)
+            if self.pk:
+                other_student = other_student.exclude(pk=self.pk)
+
+            if other_student.exists():
+                raise ValidationError(
+                    {"user": "This user account is already linked to another student."}
+                )
+
+    def _sync_user_details(self, user):
+        # Store basic student details on the login account so admin/user lists stay understandable.
+        name_parts = self.name.split(maxsplit=1)
+        user.first_name = name_parts[0] if name_parts else self.name
+        user.last_name = name_parts[1] if len(name_parts) > 1 else ""
+        user.email = self.email or ""
+
+        if user.username != self.roll:
+            user.username = self.roll
+
+        user.save()
+
+    def _assign_student_group(self, user):
+        # Ensure every student login automatically receives Student permissions/navigation.
+        student_group, created = Group.objects.get_or_create(
+            name=self.STUDENT_GROUP_NAME
+        )
+        user.groups.add(student_group)
+
+    def _ensure_user_account(self):
+        # Reuse an unlinked matching user to repair older records and avoid duplicate usernames.
+        if self.user_id:
+            user = User.objects.get(pk=self.user_id)
+        else:
+            user = User.objects.filter(username=self.roll).first()
+
+        if user is None:
+            # New students receive the documented default credentials: roll / roll.
+            user = User.objects.create_user(
+                username=self.roll,
+                password=self.roll,
+                email=self.email or "",
+            )
+        elif self.user_id is None:
+            # Legacy unlinked users are reset to the default roll password so login works immediately.
+            user.set_password(self.roll)
+            user.save()
+
+        self.user = user
+        self._sync_user_details(user)
+        self._assign_student_group(user)
+
+    def save(self, *args, **kwargs):
+        # Student creation from forms, admin, shell, or fixtures all pass through this account sync.
+        with transaction.atomic():
+            self.clean()
+            self._ensure_user_account()
+            super().save(*args, **kwargs)
 
     
     #-----------------Attendance Model-------------
