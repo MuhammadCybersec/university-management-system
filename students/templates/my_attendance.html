@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>My Attendance</h2>
+
+
+<!-- Attendance Summary Cards -->
+
+<div class="row mb-4">
+
+    <!-- Total Classes -->
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Total Classes</h5>
+                <h3>{{ total_classes }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Present -->
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Present</h5>
+                <h3>{{ present_count }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Absent -->
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Absent</h5>
+                <h3>{{ absent_count }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Percentage -->
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Attendance %</h5>
+                <h3>{{ percentage }}%</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>Attendance Percentage Chart</h5>
+        <div class="progress" style="height: 30px;">
+            <div
+                class="progress-bar bg-success"
+                role="progressbar"
+                style="width: {{ percentage }}%;"
+            >
+                {{ percentage }}%
+            </div>
+        </div>
+    </div>
+</div>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Date</th>
+    <th>Status</th>
+</tr>
+
+{% for r in records %}
+<tr>
+    <td>{{ r.date }}</td>
+    <td>{{ r.status }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>University Notices</h2>
+
+{% for notice in notices %}
+
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <h4>
+            <a href="{% url 'notice_detail' notice.id %}">
+                {{ notice.title }}
+            </a>
+        </h4>
+
+        <p>{{ notice.message|truncatewords:30 }}</p>
+
+        <small>
+            {{ notice.created_at }}
+        </small>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

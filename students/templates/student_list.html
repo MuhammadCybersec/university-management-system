@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ========================= -->
+<!-- PAGE TITLE -->
+<!-- ========================= -->
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        Student Management
+    </h2>
+
+    <!-- ========================= -->
+    <!-- SEARCH FORM -->
+    <!-- ========================= -->
+
+    <form method="GET" class="mb-3">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                class="form-control"
+                placeholder="Search Student Name"
+            >
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- ========================= -->
+    <!-- TOP ACTION BUTTONS -->
+    <!-- ========================= -->
+
+    <div class="mb-3">
+
+        <a
+            href="/add/"
+            class="btn btn-success"
+        >
+            Add Student
+        </a>
+
+        <a
+            href="/dashboard/"
+            class="btn btn-secondary"
+        >
+            Dashboard
+        </a>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- TOTAL STUDENTS CARD -->
+    <!-- ========================= -->
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h5>
+                Total Students
+            </h5>
+
+            <h2>
+                {{ total_students }}
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- STUDENT TABLE -->
+    <!-- ========================= -->
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Roll</th>
+
+                <th>Name</th>
+
+                <th>Age</th>
+
+                <th>Semester</th>
+
+                <th>Department</th>
+
+                <th>Photo</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <!-- Student Loop Start -->
+
+            {% for s in students %}
+
+            <tr>
+
+                <td>
+                    {{ s.roll }}
+                </td>
+
+                <td>
+                    {{ s.name }}
+                </td>
+
+                <td>
+                    {{ s.age }}
+                </td>
+
+                <td>
+                    {{ s.semester }}
+                </td>
+
+                <td>
+                    {{ s.department }}
+                </td>
+
+                <td>
+
+    {% if s.photo %}
+
+    <img
+        src="{{ s.photo.url }}"
+        width="60"
+        height="60"
+        class="rounded"
+    >
+
+    {% else %}
+
+    No Photo
+
+    {% endif %}
+
+</td>
+
+
+
+                <td>
+
+                    <!-- View Profile -->
+
+                    <a
+                        href="/student/{{ s.id }}/"
+                        class="btn btn-info btn-sm"
+                    >
+                        View
+                    </a>
+
+                    <!-- Edit Student -->
+
+                    <a
+                        href="/edit/{{ s.id }}/"
+                        class="btn btn-warning btn-sm"
+                    >
+                        Edit
+                    </a>
+
+                    <!-- Delete Student -->
+
+                    <a
+                        href="/delete/{{ s.id }}/"
+                        class="btn btn-danger btn-sm"
+                    >
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="7" class="text-center">
+
+                    No Students Found
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            <!-- Student Loop End -->
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<!-- ========================= -->
+
+<!-- PAGINATION -->
+
+<!-- ========================= -->
+
+<nav>
+
+<ul class="pagination justify-content-center">
+
+    <!-- Previous Button -->
+
+    {% if students.has_previous %}
+
+    <li class="page-item">
+
+        <a
+            class="page-link"
+            href="?page={{ students.previous_page_number }}"
+        >
+            Previous
+        </a>
+
+    </li>
+
+    {% endif %}
+
+    <!-- Current Page -->
+
+    <li class="page-item active">
+
+        <span class="page-link">
+
+            Page {{ students.number }}
+
+            of
+
+            {{ students.paginator.num_pages }}
+
+        </span>
+
+    </li>
+
+    <!-- Next Button -->
+
+    {% if students.has_next %}
+
+    <li class="page-item">
+
+        <a
+            class="page-link"
+            href="?page={{ students.next_page_number }}"
+        >
+            Next
+        </a>
+
+    </li>
+
+    {% endif %}
+
+</ul>
+
+</nav>
+
+
+{% endblock %}
+

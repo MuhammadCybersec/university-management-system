@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ========================= -->
+
+<!-- RESULT REPORT PAGE -->
+
+<!-- ========================= -->
+
+<h2 class="mb-4">
+    Result Report
+</h2>
+
+<table class="table table-bordered table-striped">
+
+
+<thead>
+
+    <tr>
+
+        <th>Student</th>
+
+        <th>Subject</th>
+
+        <th>Marks</th>
+
+        <th>Grade</th>
+
+        <th>PDF</th>
+
+    </tr>
+
+</thead>
+
+<tbody>
+
+    {% for r in results %}
+
+    <tr>
+
+        <td>
+            {{ r.student.name }}
+        </td>
+
+        <td>
+            {{ r.subject }}
+        </td>
+
+        <td>
+            {{ r.marks }}
+        </td>
+
+        <td>
+            {{ r.grade }}
+        </td>
+
+        <td>
+
+            <a
+                href="/result-pdf/{{ r.student.id }}/"
+                class="btn btn-sm btn-danger"
+            >
+                Download PDF
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</tbody>
+
+
+</table>
+
+{% endblock %}

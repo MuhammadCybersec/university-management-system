@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>My Fees</h2>
+
+<!-- Summary Cards -->
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Total Records</h5>
+                <h3>{{ total_fees }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Paid</h5>
+                <h3>{{ paid_fees }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Unpaid</h5>
+                <h3>{{ unpaid_fees }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Total Amount</h5>
+                <h3>{{ total_amount }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Paid Amount</h5>
+                <h3>{{ paid_amount }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Pending Amount</h5>
+                <h3>{{ unpaid_amount }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Amount</th>
+    <th>Due Date</th>
+    <th>Status</th>
+    <th>Receipt</th>
+</tr>
+
+{% for fee in fees %}
+
+<tr>
+    <td>{{ fee.amount }}</td>
+    <td>{{ fee.due_date }}</td>
+    <td>{{ fee.status }}</td>
+    <td>
+        <a href="{% url 'fee_receipt_pdf' fee.id %}" class="btn btn-sm btn-outline-danger">
+            PDF
+        </a>
+    </td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

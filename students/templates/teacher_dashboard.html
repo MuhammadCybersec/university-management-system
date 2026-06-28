@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Teacher Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Teacher Info</h5>
+                {% if teacher %}
+                    <p class="mb-1"><strong>Name:</strong> {{ teacher.name }}</p>
+                    <p class="mb-1"><strong>Email:</strong> {{ teacher.email }}</p>
+                    <p class="mb-0"><strong>Department:</strong> {{ teacher.department }}</p>
+                {% else %}
+                    <p class="mb-0 text-muted">No teacher profile linked with this account.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>Total Students</h5>
+                <h2>{{ total_students }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>My Result Records</h5>
+                <h2>{{ total_results }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h4>Quick Actions</h4>
+        <a href="{% url 'mark_attendance' %}" class="btn btn-warning">Mark Attendance</a>
+        <a href="{% url 'attendance_report' %}" class="btn btn-outline-warning">Attendance Report</a>
+        <a href="{% url 'add_result' %}" class="btn btn-info">Add Result</a>
+        <a href="{% url 'result_report' %}" class="btn btn-outline-info">Result Report</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Assigned Subjects</h4>
+                <ul class="list-group">
+                    {% for subject in assigned_subjects %}
+                        <li class="list-group-item">{{ subject.name }}</li>
+                    {% empty %}
+                        <li class="list-group-item text-muted">No assigned subjects yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4>Recent Results</h4>
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                    </tr>
+                    {% for result in recent_results %}
+                        <tr>
+                            <td>{{ result.student.name }}</td>
+                            <td>{{ result.subject }}</td>
+                            <td>{{ result.marks }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center">No result records.</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

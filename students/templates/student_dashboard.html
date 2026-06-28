@@ -1,0 +1,287 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+
+<!-- Page Title -->
+
+<h2 class="mb-4">
+    Student Dashboard
+</h2>
+
+<!-- Student Information Card -->
+
+<div class="card shadow">
+
+    <div class="card-body text-center">
+
+        {% if student.photo %}
+
+        <img
+            src="{{ student.photo.url }}"
+            width="150"
+            class="img-thumbnail mb-3"
+        >
+
+        {% endif %}
+
+        <h4>
+            Welcome {{ student.name }}
+        </h4>
+
+        <p>
+            <strong>Roll No:</strong>
+            {{ student.roll }}
+        </p>
+
+        <p>
+            <strong>Department:</strong>
+            {{ student.department }}
+        </p>
+
+        <p>
+            <strong>Semester:</strong>
+            {{ student.semester }}
+        </p>
+
+        <a href="{% url 'edit_my_profile' %}" class="btn btn-outline-primary btn-sm">
+            Edit Profile
+        </a>
+
+    </div>
+
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h5>Average Marks</h5>
+                <h2>{{ average_marks|floatformat:2 }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h5>GPA</h5>
+                <h2>{{ gpa }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+
+<div class="row mt-4">
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow">
+
+            <div class="card-body text-center">
+
+                <h5>
+                    My Results
+                </h5>
+
+                <h2>
+                    {{ total_results }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow">
+
+            <div class="card-body text-center">
+
+               <h5>
+                   Attendance %
+                </h5>
+
+                <h2>
+                   {{ attendance_percentage|floatformat:1 }}%
+                 </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow">
+
+            <div class="card-body text-center">
+
+                <h5>
+                    Paid Fees
+                </h5>
+
+                <h2>
+                    {{ paid_fees }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card shadow">
+
+            <div class="card-body text-center">
+
+                <h5>
+                    Pending Fees
+                </h5>
+
+                <h2>
+                    {{ pending_fees }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Latest Results -->
+
+<a
+    href="/result-pdf/{{ student.id }}/"
+    class="btn btn-danger"
+>
+    Download Result PDF
+</a>
+
+<a
+    href="{% url 'student_id_qr_pdf' student.id %}"
+    class="btn btn-dark"
+>
+    Download QR ID Card
+</a>
+
+
+<div class="card shadow mt-4">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">
+            Latest Results
+        </h4>
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Marks
+                    </th>
+
+                    <th>
+                        Grade
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for r in latest_results %}
+
+                <tr>
+
+                    <td>
+                        {{ r.subject }}
+                    </td>
+
+                    <td>
+                        {{ r.marks }}
+                    </td>
+
+                    <td>
+                        {{ r.grade }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="3" class="text-center">
+
+                        No Results Found
+
+                    </td>
+
+                </tr>
+
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<div class="card shadow mt-4">
+
+    <div class="card-body">
+
+        <h4>
+            Latest Notices
+        </h4>
+
+        <ul class="list-group">
+
+            {% for notice in latest_notices %}
+
+            <li class="list-group-item">
+                {{ notice.title }}
+            </li>
+
+            {% empty %}
+
+            <li class="list-group-item">
+                No Notices Available
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+{% endblock %}

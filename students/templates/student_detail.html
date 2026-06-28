@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="mb-4">Student Profile</h2>
+
+        {% if student.photo %}
+            <img src="{{ student.photo.url }}" width="200" class="img-thumbnail mb-3">
+        {% endif %}
+
+        <p><strong>Roll:</strong> {{ student.roll }}</p>
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Age:</strong> {{ student.age }}</p>
+        <p><strong>Semester:</strong> {{ student.semester }}</p>
+        <p><strong>Department:</strong> {{ student.department }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Phone:</strong> {{ student.phone }}</p>
+        <p><strong>Address:</strong> {{ student.address }}</p>
+        <p><strong>Admission Date:</strong> {{ student.admission_date }}</p>
+
+        <a href="{% url 'student_id_card' student.id %}" class="btn btn-primary">Print ID Card</a>
+        <a href="{% url 'student_id_pdf' student.id %}" class="btn btn-danger">Download PDF</a>
+        <a href="{% url 'student_id_qr_pdf' student.id %}" class="btn btn-dark">QR ID PDF</a>
+        <a href="{% url 'promote_student' student.id %}" class="btn btn-success">Promote</a>
+        <a href="{% url 'student_list' %}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Promote Student</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p>
+            Promote <strong>{{ student.name }}</strong>
+            from semester {{ student.semester }} to semester {{ student.semester|add:"1" }}?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">Promote</button>
+            <a href="{% url 'student_detail' student.id %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

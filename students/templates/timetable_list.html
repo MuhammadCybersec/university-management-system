@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Class Timetable</h2>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Subject</th>
+            <th>Day</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Room</th>
+        </tr>
+
+        {% for t in timetables %}
+
+        <tr>
+
+            <td>{{ t.subject }}</td>
+
+            <td>{{ t.day }}</td>
+
+            <td>{{ t.start_time }}</td>
+
+            <td>{{ t.end_time }}</td>
+
+            <td>{{ t.room }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

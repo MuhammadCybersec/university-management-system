@@ -1,0 +1,581 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ========================= -->
+<!-- DASHBOARD PAGE -->
+<!-- ========================= -->
+
+<div class="container mt-4">
+
+    <!-- Page Heading -->
+    <h2 class="mb-4">
+        University Dashboard
+    </h2>
+
+    <!-- ========================= -->
+    <!-- FIRST ROW -->
+    <!-- ========================= -->
+
+    <div class="row">
+
+        <!-- Total Students -->
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        Total Students
+                    </h5>
+
+                    <h2>
+                        {{ total_students }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Total Departments -->
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        Total Departments
+                    </h5>
+
+                    <h2>
+                        {{ total_departments }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Total Subjects -->
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        Total Subjects
+                    </h5>
+
+                    <h2>
+                        {{ total_subjects }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- SECOND ROW -->
+    <!-- ========================= -->
+
+    <div class="row">
+
+        <!-- Total Results -->
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        Total Results
+                    </h5>
+
+                    <h2>
+                        {{ total_results }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+<!-- ========================= -->
+
+<!-- AVERAGE MARKS CARD -->
+
+<!-- ========================= -->
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+
+    <div class="card shadow">
+
+        <div class="card-body text-center">
+
+            <h5>
+                Average Marks
+            </h5>
+
+            <h2>
+                {{ average_marks|floatformat:2 }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+
+        <!-- Total Notices -->
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        Total Notices
+                    </h5>
+
+                    <h2>
+                        {{ total_notices }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Total Fee Records -->
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        Total Fee Records
+                    </h5>
+
+                    <h2>
+                        {{ total_fees }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+<!-- ========================= -->
+
+<!-- ATTENDANCE STATISTICS -->
+
+<!-- ========================= -->
+
+<div class="row mt-3">
+
+
+<!-- Total Present -->
+
+<div class="col-md-4 mb-3">
+
+    <div class="card shadow">
+
+        <div class="card-body text-center">
+
+            <h5>
+                Total Present
+            </h5>
+
+            <h2>
+                {{ total_present }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Total Absent -->
+
+<div class="col-md-4 mb-3">
+
+    <div class="card shadow">
+
+        <div class="card-body text-center">
+
+            <h5>
+                Total Absent
+            </h5>
+
+            <h2>
+                {{ total_absent }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Attendance Percentage -->
+
+<div class="col-md-4 mb-3">
+
+    <div class="card shadow">
+
+        <div class="card-body text-center">
+
+            <h5>
+                Attendance %
+            </h5>
+
+            <h2>
+                {{ attendance_percentage|floatformat:1 }}%
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- ========================= -->
+
+<!-- UNPAID FEES -->
+
+<!-- ========================= -->
+
+<div class="row">
+
+
+<div class="col-md-4 mb-3">
+
+    <div class="card shadow">
+
+        <div class="card-body text-center">
+
+            <h5>
+                Unpaid Fees
+            </h5>
+
+            <h2>
+                {{ unpaid_fees }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<!-- ========================= -->
+
+<!-- OVERDUE FEES -->
+
+<!-- ========================= -->
+
+<div class="col-md-4 mb-3">
+
+<div class="card shadow">
+
+    <div class="card-body text-center">
+
+        <h5>
+            Overdue Fees
+        </h5>
+
+        <h2>
+            {{ overdue_fees }}
+        </h2>
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+
+    <!-- ========================= -->
+    <!-- QUICK ACTIONS -->
+    <!-- ========================= -->
+
+    <div class="card shadow mt-4">
+
+        <div class="card-body">
+
+            <h4>
+                Quick Actions
+            </h4>
+
+            <a href="/add/" class="btn btn-success">
+                Add Student
+            </a>
+
+            <a href="/list/" class="btn btn-primary">
+                Student List
+            </a>
+
+            <a href="/attendance/" class="btn btn-warning">
+                Attendance
+            </a>
+
+            <a href="/add-result/" class="btn btn-info">
+                Add Result
+            </a>
+
+            <a href="/fee-report/" class="btn btn-secondary">
+                Fees
+            </a>
+
+            <a href="/notices/" class="btn btn-dark">
+                Notices
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+
+<!-- STUDENT CHART -->
+
+<!-- ========================= -->
+
+<div class="card shadow mt-4">
+
+<div class="card-body">
+
+    <h4>
+        Students Per Department
+    </h4>
+
+    <canvas id="studentChart"></canvas>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- RECENT ACTIVITY -->
+<!-- ========================= -->
+
+<div class="row mt-4">
+
+    <!-- Latest Students -->
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h4>
+                    Latest Students
+                </h4>
+
+                <ul class="list-group">
+
+                    {% for student in latest_students %}
+
+                    <li class="list-group-item">
+                        {{ student.name }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- ========================= -->
+
+<!-- LATEST UNPAID FEES -->
+
+<!-- ========================= -->
+
+<div class="card shadow mt-4">
+
+
+<div class="card-body">
+
+    <h4>
+        Recent Unpaid Fees
+    </h4>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Student</th>
+            <th>Amount</th>
+            <th>Due Date</th>
+        </tr>
+
+        {% for fee in latest_unpaid_fees %}
+
+        <tr>
+
+            <td>{{ fee.student.name }}</td>
+
+            <td>{{ fee.amount }}</td>
+
+            <td>{{ fee.due_date }}</td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="3">
+                No unpaid fees
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+
+</div>
+
+
+
+    <!-- ========================= -->
+
+<!-- TOP STUDENTS -->
+
+<!-- ========================= -->
+
+<div class="card shadow mt-4">
+
+<div class="card-body">
+
+    <h4>
+        Top Students
+    </h4>
+
+    <table class="table table-bordered">
+
+        <tr>
+
+            <th>Student</th>
+
+            <th>Subject</th>
+
+            <th>Marks</th>
+
+            <th>Grade</th>
+
+        </tr>
+
+        {% for result in top_results %}
+
+        <tr>
+
+            <td>
+                {{ result.student.name }}
+            </td>
+
+            <td>
+                {{ result.subject }}
+            </td>
+
+            <td>
+                {{ result.marks }}
+            </td>
+
+            <td>
+                {{ result.grade }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+
+</div>
+
+
+
+    <!-- Latest Notices -->
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h4>
+                    Latest Notices
+                </h4>
+
+                <ul class="list-group">
+
+                    {% for notice in latest_notices %}
+
+                    <li class="list-group-item">
+                        {{ notice.title }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

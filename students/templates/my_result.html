@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>My Results</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>Average Marks</h5>
+                <h3>{{ average_marks|floatformat:2 }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>GPA</h5>
+                <h3>{{ gpa }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Subject</th>
+    <th>Marks</th>
+    <th>Grade</th>
+</tr>
+
+{% for r in results %}
+<tr>
+    <td>{{ r.subject }}</td>
+    <td>{{ r.marks }}</td>
+    <td>{{ r.grade }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
